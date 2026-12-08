@@ -61,7 +61,7 @@ def process_document(tenant_id: str, doc_id: str, actor_id: str | None, llm: LLM
     """Process one uploaded document end to end. Returns the final status ('extracted' | 'failed')."""
     # Langfuse: one trace per document, tagged with tenant/document/user so it is searchable in the UI.
     with trace_context(session_id=str(doc_id), user_id=str(actor_id) if actor_id else None,
-                       name="process_document", tags=["truvan", "document"],
+                       name="process_document", tags=["aigov", "document"],
                        metadata={"tenant_id": tenant_id, "document_id": doc_id}):
         return _process_document(tenant_id, doc_id, actor_id, llm)
 

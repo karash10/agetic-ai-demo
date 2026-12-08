@@ -12,7 +12,7 @@ from app.observability import metrics
 from app.observability.llm_obs import openai_client_class
 from app.observability.logging import log
 
-_tracer = trace.get_tracer("truvan.llm")
+_tracer = trace.get_tracer("aigov.llm")
 _client = None
 USAGE = {"calls": 0, "input_tokens": 0, "output_tokens": 0}     # process-wide counters (evals report on these)
 

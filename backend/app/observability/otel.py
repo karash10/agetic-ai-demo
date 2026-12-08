@@ -39,7 +39,7 @@ def init_otel() -> None:
 
     lp = LoggerProvider(resource=resource)
     lp.add_log_record_processor(BatchLogRecordProcessor(OTLPLogExporter(endpoint=f"{base}/v1/logs")))
-    logging.getLogger().addHandler(_OtelLogHandler(lp.get_logger("truvan")))
+    logging.getLogger().addHandler(_OtelLogHandler(lp.get_logger("aigov")))
     _initialised = True
 
 

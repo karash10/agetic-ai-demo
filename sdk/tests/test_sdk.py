@@ -5,8 +5,8 @@ import pytest
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
-import truvan_monitor as tm
-from truvan_monitor import _S
+import aigov_monitor as tm
+from aigov_monitor import _S
 
 
 @pytest.fixture()
@@ -60,14 +60,14 @@ def test_report_payload_and_header(spans):
     seen = {}
 
     def handler(req: httpx.Request):
-        seen["key"], seen["body"] = req.headers["x-truvan-key"], req.content
+        seen["key"], seen["body"] = req.headers["x-api-key"], req.content
         return httpx.Response(200, json={"ok": True})
-    tm.configure(api_key="tvk_x", system="Bot", owner="Me")
+    tm.configure(api_key="agk_x", system="Bot", owner="Me")
 
     @tm.monitor_llm(model="m2")
     def f(p):
         return resp(3, 4)
     f("x")
     out = tm.report_system(httpx.Client(transport=httpx.MockTransport(handler)))
-    assert out == {"ok": True} and seen["key"] == "tvk_x"
+    assert out == {"ok": True} and seen["key"] == "agk_x"
     assert b'"m2"' in seen["body"] and b'"input_tokens":3' in seen["body"].replace(b" ", b"")

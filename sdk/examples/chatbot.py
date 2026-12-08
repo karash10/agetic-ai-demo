@@ -1,10 +1,10 @@
-"""A pretend client AI app, monitored by truvan_monitor.
-    python examples/chatbot.py --key tvk_...        (create a key as admin: POST /ingest/keys, or the UI's Connectors page)
+"""A pretend client AI app, monitored by aigov_monitor.
+    python examples/chatbot.py --key agk_...        (create a key as admin: POST /ingest/keys, or the UI's Connectors page)
 Uses a fake LLM so it runs offline; swap `fake_llm` for a real OpenAI/Anthropic call and nothing else changes."""
 import argparse
 import types
 
-import truvan_monitor as tm
+import aigov_monitor as tm
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--key", required=True)

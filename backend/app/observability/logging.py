@@ -17,10 +17,10 @@ def _add_trace_ids(_, __, event_dict):
 
 def init_logging() -> None:
     root = logging.getLogger()
-    if not any(getattr(h, "_truvan", False) for h in root.handlers):
+    if not any(getattr(h, "_aigov", False) for h in root.handlers):
         h = logging.StreamHandler(sys.stdout)
         h.setFormatter(logging.Formatter("%(message)s"))
-        h._truvan = True
+        h._aigov = True
         root.addHandler(h)
     root.setLevel(logging.INFO)
     for noisy in ("httpx", "httpcore", "openai", "urllib3", "opentelemetry", "langfuse", "langsmith"):
@@ -39,4 +39,4 @@ def init_logging() -> None:
     )
 
 
-log = structlog.get_logger("truvan")
+log = structlog.get_logger("aigov")

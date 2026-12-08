@@ -154,14 +154,14 @@ def test_api_key_lifecycle_and_sdk_report():
     admin, consultant = login(t["users"]["admin"]), login(t["users"]["consultant"])
     assert client.post("/ingest/keys", headers=consultant, json={"name": "x"}).status_code == 403   # admin only
     k = client.post("/ingest/keys", headers=admin, json={"name": "support-bot"}).json()
-    assert k["key"].startswith("tvk_")
+    assert k["key"].startswith("agk_")
     with tenant_conn(t["id"]) as c:                                    # only a hash is stored
         row = c.execute(text("SELECT key_hash, prefix FROM api_keys")).one()
         assert row.key_hash != k["key"] and k["key"] not in row.key_hash and row.prefix == k["key"][:8]
     listed = client.get("/ingest/keys", headers=admin).json()
     assert listed[0]["name"] == "support-bot" and "key" not in listed[0] and "key_hash" not in listed[0]
 
-    ik = {"X-Truvan-Key": k["key"]}
+    ik = {"X-Api-Key": k["key"]}
     body = {"name": "Support Bot", "owner": "CX Team", "vendor": "OpenAI", "models": ["gpt-4o-mini"],
             "usage": {"calls": 42, "input_tokens": 1000, "output_tokens": 500, "errors": 1}}
     r = client.post("/ingest/systems", headers=ik, json=body)
@@ -172,7 +172,7 @@ def test_api_key_lifecycle_and_sdk_report():
     assert client.post("/ingest/systems", headers=ik, json=body).json()["unchanged"] == 1      # idempotent
 
     assert client.post("/ingest/systems", json=body).status_code == 401
-    assert client.post("/ingest/systems", headers={"X-Truvan-Key": "tvk_nope"}, json=body).status_code == 401
+    assert client.post("/ingest/systems", headers={"X-Api-Key": "agk_nope"}, json=body).status_code == 401
     assert client.post("/ingest/systems", headers=ik, json={"name": ""}).status_code == 422
     assert client.delete(f"/ingest/keys/{k['id']}", headers=admin).status_code == 200
     assert client.post("/ingest/systems", headers=ik, json=body).status_code == 401           # revoked
@@ -187,7 +187,7 @@ def test_runtime_telemetry_exposes_shadow_ai():
     ingest(t["id"], policy=True)
     admin = login(t["users"]["admin"])
     key = client.post("/ingest/keys", headers=admin, json={"name": "k"}).json()["key"]
-    client.post("/ingest/systems", headers={"X-Truvan-Key": key},
+    client.post("/ingest/systems", headers={"X-Api-Key": key},
                 json={"name": "Hidden Helper", "vendor": "OpenAI", "usage": {"calls": 9}})
     run_checks(t["id"], None, fake_llm)
     rows = {(r.rule_id, r.external_key) for r in findings_of(t["id"])}

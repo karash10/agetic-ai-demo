@@ -179,7 +179,7 @@ class GitHubClient:
 
     def __init__(self, token: str | None = None, transport: httpx.BaseTransport | None = None,
                  sleep: Callable[[float], None] = time.sleep, max_wait: float = 30.0):
-        h = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "truvan-scanner"}
+        h = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "aigov-scanner"}
         if token:
             h["Authorization"] = f"Bearer {token}"
         self.http = httpx.Client(base_url=self.BASE, headers=h, transport=transport, timeout=30)

@@ -22,5 +22,5 @@ LANGUAGE sql SECURITY DEFINER SET search_path = public AS
 $$ SELECT k.id, k.tenant_id FROM api_keys k WHERE k.key_hash = p_hash AND k.revoked_at IS NULL $$;
 REVOKE ALL ON FUNCTION auth_lookup_key(text) FROM PUBLIC;
 
-GRANT SELECT, INSERT, UPDATE ON api_keys TO truvan_app;
-GRANT EXECUTE ON FUNCTION auth_lookup_key(text) TO truvan_app;
+GRANT SELECT, INSERT, UPDATE ON api_keys TO app_user;
+GRANT EXECUTE ON FUNCTION auth_lookup_key(text) TO app_user;

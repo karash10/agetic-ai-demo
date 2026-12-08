@@ -1,6 +1,6 @@
-# Truvan Lite
+# AI Governance
 
-A small, working version of the platform described in TruvanAI's *Engineering Intern: AI Agents & Full-Stack Platform* role.
+A small, working platform for AI governance.
 A consultant uploads a client's **AI policy** and **AI register**; agents extract the inventory, compare it with the policy
 and with what is actually in the code, and route every discrepancy to a **human reviewer**, all inside a multi-tenant,
 audited, observable system.
@@ -10,7 +10,7 @@ audited, observable system.
 ```mermaid
 flowchart LR
   UI[Next.js UI<br/>dashboard / documents / systems / review / audit / evals / observability] -->|JWT| API
-  SDK[truvan_monitor SDK<br/>client AI apps] -->|X-Truvan-Key| API
+  SDK[aigov_monitor SDK<br/>client AI apps] -->|X-Api-Key| API
   subgraph API[FastAPI]
     direction TB
     DOC[parse -> redact -> extract agent] --> CHK[LangGraph checker<br/>load - classify - rules - route - persist]
@@ -30,7 +30,7 @@ flowchart LR
 | AI agents | `agents/graph.py`, `checker.py` : rubric as data, deterministic rules first, LLM judge only for borderline systems, confidence routing |
 | Human in the loop | `review/service.py`, `/reviews` : auto-accept / pending / escalated, role-enforced decisions, edits, every action audited |
 | Adapters & ingestion | `adapters/code_scan.py` (shadow-AI + hard-coded secret detection, GitHub or local), `/ingest/systems` with hashed API keys |
-| Monitoring | `sdk/truvan_monitor` : `@monitor_llm`, OTel GenAI spans, redaction at source |
+| Monitoring | `sdk/aigov_monitor` : `@monitor_llm`, OTel GenAI spans, redaction at source |
 | Observability | OpenTelemetry traces + logs + metrics -> Grafana LGTM; Langfuse (`@observe`); LangSmith (`@traceable`); `TRACE_CONTENT=false` keeps content out of every backend |
 | Evals | `evals/` : labelled cases, precision/recall/F1 per rule, extraction accuracy, PII-leak check, routing agreement |
 | Front end | `frontend/` : Next.js App Router, role-aware views |

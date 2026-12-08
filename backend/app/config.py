@@ -14,8 +14,8 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = "nemotron-3.5-lightning-free"
 
-    database_url: str = "postgresql+psycopg://truvan_app:truvan_app@localhost:5433/truvan"
-    admin_database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5433/truvan"
+    database_url: str = "postgresql+psycopg://app_user:app_user@localhost:5433/aigov"
+    admin_database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5433/aigov"
     jwt_secret: str = "change-me"
     upload_dir: str = str(BACKEND / "data" / "uploads")   # originals stay on local disk (client env), not in the DB
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
@@ -27,13 +27,13 @@ class Settings(BaseSettings):
     grafana_password: str = "admin"        # local demo default of the otel-lgtm container
 
     otel_exporter_otlp_endpoint: str = ""
-    otel_service_name: str = "truvan-api"
+    otel_service_name: str = "aigov-api"
     trace_content: bool = False
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""
     langfuse_host: str = "https://cloud.langfuse.com"
     langsmith_api_key: str = ""
-    langsmith_project: str = "truvan-lite"
+    langsmith_project: str = "aigov-lite"
 
 
 settings = Settings()

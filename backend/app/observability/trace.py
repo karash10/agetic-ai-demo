@@ -13,7 +13,7 @@ from opentelemetry import trace as otel_trace
 
 from app.config import settings
 
-_tracer = otel_trace.get_tracer("truvan.app")
+_tracer = otel_trace.get_tracer("aigov.app")
 _LANGFUSE_ON = bool(settings.langfuse_public_key and settings.langfuse_secret_key)
 
 
@@ -37,7 +37,7 @@ def traced(name: str, kind: str = "span", capture: bool | None = None, otel: boo
         @functools.wraps(fn)
         def otel_wrapped(*a, **kw):
             with _tracer.start_as_current_span(name) as span:
-                span.set_attribute("truvan.kind", kind)
+                span.set_attribute("aigov.kind", kind)
                 return fn(*a, **kw)
 
         f = otel_wrapped if (otel and not _LANGFUSE_ON) else fn

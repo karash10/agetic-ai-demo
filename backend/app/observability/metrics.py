@@ -1,7 +1,7 @@
 """Custom OTel metrics (exported to Prometheus via the collector). Safe no-ops if OTel is not initialised."""
 from opentelemetry import metrics
 
-_m = metrics.get_meter("truvan")
+_m = metrics.get_meter("aigov")
 
 llm_requests = _m.create_counter("llm_requests_total", description="LLM calls by model and outcome")
 llm_latency = _m.create_histogram("llm_latency_seconds", unit="s", description="LLM call latency")

@@ -1,13 +1,13 @@
-"""truvan_monitor: three calls to put a client's AI app under Truvan's watch.
+"""aigov_monitor: three calls to put a client's AI app under AI Governance's watch.
 
-    import truvan_monitor as tm
+    import aigov_monitor as tm
     tm.instrument(service="support-bot", otlp_endpoint="http://localhost:4318")   # optional: ship spans over OTLP
-    tm.configure(base_url="http://localhost:8000", api_key="tvk_...", system="Support Bot", owner="CX team")
+    tm.configure(base_url="http://localhost:8000", api_key="agk_...", system="Support Bot", owner="CX team")
 
     @tm.monitor_llm(model="gpt-4o-mini", vendor="OpenAI")
     def answer(prompt): ...
 
-    tm.report_system()        # registers the system (and its usage so far) in the Truvan inventory
+    tm.report_system()        # registers the system (and its usage so far) in the AI Governance inventory
 
 Prompts/completions are NOT recorded unless capture_content=True, and are redacted at source when they are.
 """
@@ -45,7 +45,7 @@ class _State:
 
 
 _S = _State()
-_tracer = trace.get_tracer("truvan.monitor")
+_tracer = trace.get_tracer("aigov.monitor")
 
 
 def stats() -> dict:
@@ -54,7 +54,7 @@ def stats() -> dict:
 
 def instrument(service: str = "client-ai-app", otlp_endpoint: str | None = None,
                processor: SpanProcessor | None = None) -> TracerProvider:
-    """Install a tracer provider. With otlp_endpoint, spans go to the client's own collector or Truvan's."""
+    """Install a tracer provider. With otlp_endpoint, spans go to the client's own collector or AI Governance's."""
     provider = TracerProvider(resource=Resource.create({"service.name": service}))
     if otlp_endpoint:
         from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
@@ -63,7 +63,7 @@ def instrument(service: str = "client-ai-app", otlp_endpoint: str | None = None,
         provider.add_span_processor(processor)
     trace.set_tracer_provider(provider)
     global _tracer
-    _tracer = provider.get_tracer("truvan.monitor")
+    _tracer = provider.get_tracer("aigov.monitor")
     return provider
 
 
@@ -92,7 +92,7 @@ def monitor_llm(model: str | None = None, vendor: str | None = None, name: str |
             with _tracer.start_as_current_span(name or f"llm.{fn.__name__}") as span:
                 span.set_attribute("gen_ai.request.model", model or "unknown")
                 span.set_attribute("gen_ai.system", vendor or _S.vendor or "unknown")
-                span.set_attribute("truvan.system", _S.system)
+                span.set_attribute("aigov.system", _S.system)
                 if _S.capture_content and a:
                     span.set_attribute("gen_ai.prompt", redact(str(a[0]))[:2000])
                 _S.calls += 1
@@ -106,7 +106,7 @@ def monitor_llm(model: str | None = None, vendor: str | None = None, name: str |
                     span.set_status(trace.Status(trace.StatusCode.ERROR))
                     raise
                 finally:
-                    span.set_attribute("truvan.latency_s", round(time.time() - t0, 3))
+                    span.set_attribute("aigov.latency_s", round(time.time() - t0, 3))
                 i, o = _tokens(result)
                 _S.input_tokens += i
                 _S.output_tokens += o
@@ -126,10 +126,10 @@ def build_payload() -> dict:
 
 
 def report_system(client: httpx.Client | None = None) -> dict:
-    """POST this system and its usage to Truvan's /ingest/systems. Safe to call repeatedly (versioned server-side)."""
+    """POST this system and its usage to AI Governance's /ingest/systems. Safe to call repeatedly (versioned server-side)."""
     if not _S.api_key:
         raise RuntimeError("call configure(api_key=...) first")
     c = client or httpx.Client(timeout=10)
-    r = c.post(f"{_S.base_url.rstrip('/')}/ingest/systems", json=build_payload(), headers={"X-Truvan-Key": _S.api_key})
+    r = c.post(f"{_S.base_url.rstrip('/')}/ingest/systems", json=build_payload(), headers={"X-Api-Key": _S.api_key})
     r.raise_for_status()
     return r.json()

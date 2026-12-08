@@ -7,10 +7,10 @@ from sqlalchemy import create_engine, text
 
 from app.config import settings
 
-engine = create_engine(settings.database_url, pool_pre_ping=True)          # truvan_app (RLS enforced)
+engine = create_engine(settings.database_url, pool_pre_ping=True)          # app_user (RLS enforced)
 admin_engine = create_engine(settings.admin_database_url, pool_pre_ping=True)  # migrations/seed/tests only
 
-_tracer = trace.get_tracer("truvan.db")
+_tracer = trace.get_tracer("aigov.db")
 
 
 @contextmanager

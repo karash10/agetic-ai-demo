@@ -50,7 +50,7 @@ def text(title, md, x, y, w=24, h=6):
 
 SRV = 'http_server_duration_milliseconds'
 DASHBOARDS = {
-    "truvan-api": ("Truvan - API health (RED)", [
+    "aigov-api": ("AI Governance - API health (RED)", [
         stat("Requests / s", f'sum(rate({SRV}_count[5m]))', 0, 0, unit="reqps"),
         stat("5xx error ratio", f'sum(rate({SRV}_count{{http_status_code=~"5.."}}[5m])) / sum(rate({SRV}_count[5m]))', 6, 0, unit="percentunit"),
         stat("p95 latency", f'histogram_quantile(0.95, sum(rate({SRV}_bucket[5m])) by (le))', 12, 0, unit="ms"),
@@ -61,7 +61,7 @@ DASHBOARDS = {
         ts("Doc parse failures / JSON repairs", [('sum(rate(doc_parse_failures_total[5m]))', "parse failures"),
                                                   ('sum(rate(json_repair_retries_total[5m]))', "json repairs")], 12, 12),
     ]),
-    "truvan-llm": ("Truvan - Agents & LLM", [
+    "aigov-llm": ("AI Governance - Agents & LLM", [
         stat("LLM calls", 'sum(llm_requests_total)', 0, 0),
         stat("Tokens (in+out)", 'sum(llm_tokens_total)', 6, 0),
         stat("p95 LLM latency (alert > 20s)", 'histogram_quantile(0.95, sum(rate(llm_latency_seconds_bucket[15m])) by (le))', 12, 0, unit="s"),
@@ -73,13 +73,13 @@ DASHBOARDS = {
         ts("Redactions at source by kind", [('sum(increase(redactions_total[1h])) by (kind)', "{{kind}}")], 12, 12),
         traces("Recent agent traces (Tempo)", '{ name =~ "agent.*" }', 0, 20),
     ]),
-    "truvan-hitl": ("Truvan - Human in the loop", [
+    "aigov-hitl": ("AI Governance - Human in the loop", [
         logs("Routing & decisions (Loki)", '{service_name=~".+"} |~ "check_persisted|review_decided|review.routed"', 0, 0),
         ts("Check runs / h", [('sum(count_over_time({service_name=~".+"} |= "check_persisted" [1h]))', "check runs")], 0, 10, ds=LOKI),
         text("Reading this", "Each `check_persisted` log line carries `new={'escalated': n, 'pending': n, 'auto_accepted': n}`: the auto-vs-human split. "
                               "The review queue itself, with time-to-decision, lives in the app (/review, /dashboard) because it is Postgres state, not telemetry.", 12, 10, h=8),
     ]),
-    "truvan-evals": ("Truvan - Eval trend", [
+    "aigov-evals": ("AI Governance - Eval trend", [
         text("Eval trend", "Eval runs write `evals/results/run_<ts>_<mode>.json`; the app's **/evals** page charts precision / recall / F1 over time from `GET /evals/history`, "
                             "and `run_evals --publish` pushes the same scores to Langfuse (as `eval_precision`, `eval_recall`, `eval_f1`, `eval_pii_leaks`) "
                             "and the case list to a LangSmith dataset. Grafana would need a JSON datasource plugin to plot files, so it points there instead.", 0, 0, h=6),
@@ -93,16 +93,16 @@ ALERTS = [("p95 LLM latency above 20s", 'histogram_quantile(0.95, sum(rate(llm_l
 
 def main() -> int:
     c = httpx.Client(base_url=GRAFANA, auth=AUTH, timeout=20)
-    folder = c.post("/api/folders", json={"title": "Truvan"})
-    uid = folder.json().get("uid") if folder.status_code == 200 else next(f["uid"] for f in c.get("/api/folders").json() if f["title"] == "Truvan")
+    folder = c.post("/api/folders", json={"title": "AI Governance"})
+    uid = folder.json().get("uid") if folder.status_code == 200 else next(f["uid"] for f in c.get("/api/folders").json() if f["title"] == "AI Governance")
     for k, (title, panels) in DASHBOARDS.items():
         r = c.post("/api/dashboards/db", json={"overwrite": True, "folderUid": uid, "dashboard": {
-            "uid": k, "title": title, "tags": ["truvan"], "timezone": "browser", "schemaVersion": 39,
+            "uid": k, "title": title, "tags": ["aigov"], "timezone": "browser", "schemaVersion": 39,
             "time": {"from": "now-3h", "to": "now"}, "refresh": "30s", "panels": panels}})
         print(k, r.status_code, r.json().get("url", r.text[:200]))
     for title, expr, thr in ALERTS:
-        rule = {"title": title, "ruleGroup": "truvan", "folderUID": uid, "noDataState": "OK", "execErrState": "OK", "for": "5m",
-                "condition": "C", "orgID": 1, "labels": {"app": "truvan"}, "annotations": {"summary": title},
+        rule = {"title": title, "ruleGroup": "aigov", "folderUID": uid, "noDataState": "OK", "execErrState": "OK", "for": "5m",
+                "condition": "C", "orgID": 1, "labels": {"app": "aigov"}, "annotations": {"summary": title},
                 "data": [
                     {"refId": "A", "relativeTimeRange": {"from": 900, "to": 0}, "datasourceUid": "prometheus", "model": {"expr": expr, "refId": "A", "instant": True}},
                     {"refId": "B", "datasourceUid": "__expr__", "model": {"type": "reduce", "expression": "A", "reducer": "last", "refId": "B"}},

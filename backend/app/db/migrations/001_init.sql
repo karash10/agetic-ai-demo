@@ -1,9 +1,9 @@
--- Truvan Lite core schema: multi-tenant, RLS-isolated, versioned, with a tamper-evident audit log.
+-- AI Governance core schema: multi-tenant, RLS-isolated, versioned, with a tamper-evident audit log.
 
 -- App role: NOT a superuser and cannot bypass RLS. The API connects as this role only.
 DO $$ BEGIN
-  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'truvan_app') THEN
-    CREATE ROLE truvan_app LOGIN PASSWORD 'truvan_app' NOSUPERUSER NOBYPASSRLS;
+  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'app_user') THEN
+    CREATE ROLE app_user LOGIN PASSWORD 'app_user' NOSUPERUSER NOBYPASSRLS;
   END IF;
 END $$;
 
@@ -205,9 +205,9 @@ BEGIN
 END $$;
 
 -- ---------- Least-privilege grants for the app role ----------
-GRANT USAGE ON SCHEMA public TO truvan_app;
-GRANT SELECT ON tenants TO truvan_app;
-GRANT SELECT, INSERT, UPDATE ON users, documents, ai_systems, findings, review_items, events TO truvan_app;
-GRANT SELECT, INSERT ON ai_system_versions, audit_log TO truvan_app;   -- no UPDATE/DELETE, by grant and by trigger
-GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO truvan_app;
-GRANT EXECUTE ON FUNCTION auth_lookup_user(text), audit_verify(), current_tenant() TO truvan_app;
+GRANT USAGE ON SCHEMA public TO app_user;
+GRANT SELECT ON tenants TO app_user;
+GRANT SELECT, INSERT, UPDATE ON users, documents, ai_systems, findings, review_items, events TO app_user;
+GRANT SELECT, INSERT ON ai_system_versions, audit_log TO app_user;   -- no UPDATE/DELETE, by grant and by trigger
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO app_user;
+GRANT EXECUTE ON FUNCTION auth_lookup_user(text), audit_verify(), current_tenant() TO app_user;

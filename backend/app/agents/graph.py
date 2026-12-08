@@ -83,7 +83,7 @@ def build_graph(tenant_id: str, actor_id: str | None, llm):
 def run_checks(tenant_id: str, actor_id: str | None = None, llm=None) -> dict:
     """Run the full check for a tenant. `llm=None` skips the judge (keyword fallback, lower confidence)."""
     with trace_context(session_id=f"check-{tenant_id}", user_id=str(actor_id) if actor_id else None,
-                       name="check_run", tags=["truvan", "check"], metadata={"tenant_id": tenant_id}):
+                       name="check_run", tags=["aigov", "check"], metadata={"tenant_id": tenant_id}):
         return _run(tenant_id, actor_id, llm)
 
 

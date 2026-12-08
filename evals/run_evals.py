@@ -332,9 +332,9 @@ def publish(res: dict) -> None:
         try:
             from langsmith import Client
             cl = Client(api_key=settings.langsmith_api_key)
-            name = "truvan-lite-evals"
+            name = "aigov-lite-evals"
             ds = cl.read_dataset(dataset_name=name) if cl.has_dataset(dataset_name=name) else cl.create_dataset(
-                name, description="Truvan Lite governance-check eval cases")
+                name, description="AI Governance governance-check eval cases")
             cl.create_examples(dataset_id=ds.id, examples=[
                 {"inputs": {"case": c["name"], "description": c["description"]},
                  "outputs": {"tp": c["findings"]["tp"], "fp": c["findings"]["fp"], "fn": c["findings"]["fn"]}}

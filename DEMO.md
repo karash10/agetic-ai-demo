@@ -4,7 +4,7 @@ Prep (once): `docker compose up -d`, API on :8000, `npm run dev` on :3000, `pyth
 
 | Time | Do | Say |
 |---|---|---|
-| 0:00 | Log in as **consultant@acme.test**. Dashboard. | "Acme Bank gave us an AI policy and a spreadsheet register. This is the state after we ran Truvan Lite over them and three code repos." |
+| 0:00 | Log in as **consultant@acme.test**. Dashboard. | "Acme Bank gave us an AI policy and a spreadsheet register. This is the state after we ran AI Governance over them and three code repos." |
 | 0:45 | **Documents**: the two uploads; open the policy's redaction stats. | "PII is redacted *before* the model sees anything: emails, phones, card numbers with a Luhn check, Aadhaar/PAN. The register was parsed by rules, zero LLM calls." |
 | 1:30 | **Systems** -> Loan Pre-Approval Assistant -> version history. | "Each source is an immutable version: register, policy, code scan. Versions are never edited, only added." |
 | 2:00 | **Review**: open the escalated *R2 no oversight on a high-risk system* item. | "Rules ran first. The one judgement call, is this assistant high-risk, went to the LLM with a quote. Confidence and evidence decide routing: high severity always goes to a senior." Approve one, reject one with a reason. |

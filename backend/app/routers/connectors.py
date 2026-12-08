@@ -37,9 +37,9 @@ def list_connectors(user: User = Depends(current_user)):
         {"id": "local", "name": "Local sample repos", "source": "code",
          "description": "Scan a directory under the server's sample folder (no network needed).",
          "target_hint": "one of: " + ", ".join(samples), "options": samples},
-        {"id": "sdk", "name": "Truvan Monitor SDK", "source": "sdk",
+        {"id": "sdk", "name": "AI Governance Monitor SDK", "source": "sdk",
          "description": "Client AI apps report themselves and their LLM usage with an ingest API key.",
-         "target_hint": "POST /ingest/systems with X-Truvan-Key"},
+         "target_hint": "POST /ingest/systems with X-Api-Key"},
         {"id": "providers", "name": "Detected providers", "source": "info",
          "description": ", ".join(d["vendor"] for d in PROVIDERS.values())},
     ]
@@ -85,7 +85,7 @@ def _hash(key: str) -> str:
 
 @router.post("/ingest/keys", status_code=201)
 def create_key(body: KeyIn, user: User = Depends(require_role("admin"))):
-    key = "tvk_" + secrets.token_urlsafe(32)
+    key = "agk_" + secrets.token_urlsafe(32)
     with tenant_conn(user.tenant_id) as c:
         kid = c.execute(text("""INSERT INTO api_keys(tenant_id, name, prefix, key_hash, created_by)
                                 VALUES (:t, :n, :p, :h, :u) RETURNING id"""),
@@ -119,11 +119,11 @@ class Ingest:
         self.tenant_id, self.key_id = tenant_id, key_id
 
 
-def api_key_auth(x_truvan_key: str | None = Header(default=None)) -> Ingest:
-    if not x_truvan_key:
-        raise HTTPException(401, "Missing X-Truvan-Key header")
+def api_key_auth(x_api_key: str | None = Header(default=None)) -> Ingest:
+    if not x_api_key:
+        raise HTTPException(401, "Missing X-Api-Key header")
     with engine.connect() as c:
-        row = c.execute(text("SELECT * FROM auth_lookup_key(:h)"), {"h": _hash(x_truvan_key)}).first()
+        row = c.execute(text("SELECT * FROM auth_lookup_key(:h)"), {"h": _hash(x_api_key)}).first()
     if not row:
         raise HTTPException(401, "Invalid or revoked API key")
     with tenant_conn(row.tenant_id) as c:

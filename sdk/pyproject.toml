@@ -1,7 +1,7 @@
 [project]
-name = "truvan-monitor"
+name = "aigov-monitor"
 version = "0.1.0"
-description = "Tiny SDK: monitor a client's LLM calls with OpenTelemetry and report the system to Truvan."
+description = "Tiny SDK: monitor a client's LLM calls with OpenTelemetry and report the system to AI Governance."
 requires-python = ">=3.10"
 dependencies = ["opentelemetry-api>=1.25", "opentelemetry-sdk>=1.25", "httpx>=0.27"]
 
