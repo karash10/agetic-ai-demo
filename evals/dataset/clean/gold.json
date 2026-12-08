@@ -1,0 +1,52 @@
+{
+  "description": "Fully compliant organisation. Any finding is a false positive.",
+  "policy_facts": {
+    "Meeting Notes Summariser": {
+      "owner": [
+        "IT Productivity"
+      ],
+      "risk_tier": [
+        "low"
+      ],
+      "human_oversight": [
+        "unknown",
+        "partial",
+        "none"
+      ]
+    },
+    "Code Review Assistant": {
+      "owner": [
+        "Engineering Productivity"
+      ],
+      "risk_tier": [
+        "medium"
+      ],
+      "human_oversight": [
+        "full",
+        "partial"
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "type": "inventory",
+      "quote": "must have a named owner in the AI register"
+    },
+    {
+      "type": "human_oversight",
+      "quote": "must have human oversight"
+    },
+    {
+      "type": "human_escalation",
+      "quote": "must offer a route to a human"
+    }
+  ],
+  "high_risk_systems": [],
+  "register_systems": [
+    "Meeting Notes Summariser",
+    "Code Review Assistant"
+  ],
+  "findings": [],
+  "expected_routing": {},
+  "pii_strings": []
+}

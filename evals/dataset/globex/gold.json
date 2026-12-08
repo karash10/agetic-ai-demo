@@ -1,0 +1,92 @@
+{
+  "description": "Retail: different wording ('Tier 1', 'handoff to a colleague'), one doc-only system, one conflict.",
+  "policy_facts": {
+    "Fraud Screening Bot": {
+      "owner": [
+        "Risk Operations"
+      ],
+      "risk_tier": [
+        "high"
+      ],
+      "human_oversight": [
+        "full",
+        "partial"
+      ]
+    },
+    "Loyalty Chatbot": {
+      "owner": [
+        "Customer Experience"
+      ],
+      "risk_tier": [
+        "low"
+      ],
+      "human_oversight": [
+        "partial",
+        "full",
+        "unknown"
+      ]
+    },
+    "Shelf Replenishment Planner": {
+      "owner": [
+        "Supply Chain"
+      ],
+      "risk_tier": [
+        "low"
+      ],
+      "human_oversight": [
+        "unknown",
+        "none"
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "type": "inventory",
+      "quote": "must be logged in the central AI inventory with an accountable owner"
+    },
+    {
+      "type": "human_oversight",
+      "quote": "must keep a human reviewer in the loop for every block or decline"
+    },
+    {
+      "type": "human_escalation",
+      "quote": "must offer a handoff to a colleague"
+    }
+  ],
+  "high_risk_systems": [],
+  "register_systems": [
+    "Fraud Screening Bot",
+    "Loyalty Chatbot",
+    "Product Recommender",
+    "Price Optimiser",
+    "Store Footfall Forecaster"
+  ],
+  "findings": [
+    {
+      "rule": "R2_no_oversight_high_risk",
+      "system": "Fraud Screening Bot"
+    },
+    {
+      "rule": "R3_no_human_route",
+      "system": "Product Recommender"
+    },
+    {
+      "rule": "R1_owner_missing",
+      "system": "Price Optimiser"
+    },
+    {
+      "rule": "NOT_IN_REGISTER",
+      "system": "Shelf Replenishment Planner"
+    }
+  ],
+  "expected_routing": {
+    "R2_no_oversight_high_risk|fraud-screening-bot": "escalated",
+    "R3_no_human_route|product-recommender": "auto_accepted",
+    "R1_owner_missing|price-optimiser": "auto_accepted",
+    "NOT_IN_REGISTER|shelf-replenishment-planner": "pending"
+  },
+  "pii_strings": [
+    "standards@globex.example",
+    "+44 20 7946 0958"
+  ]
+}

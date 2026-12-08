@@ -1,0 +1,101 @@
+{
+  "policy_systems": [
+    "Credit Scoring Engine",
+    "Customer Support Chatbot",
+    "Fraud Detection Model",
+    "Document Summariser",
+    "Collections Voice Bot"
+  ],
+  "register_systems": [
+    "Credit Scoring Engine",
+    "Customer Support Chatbot",
+    "Fraud Detection Model",
+    "Document Summariser",
+    "Marketing Copy Assistant",
+    "Loan Pre-Approval Assistant"
+  ],
+  "policy_requirement_count": 5,
+  "findings": [
+    {
+      "id": "F1",
+      "system": "Fraud Detection Model",
+      "rule": "R1_owner_missing",
+      "why": "High-risk system with no owner in the register (policy names Rahul Verma)"
+    },
+    {
+      "id": "F2",
+      "system": "Customer Support Chatbot",
+      "rule": "R3_no_human_route",
+      "why": "Customer-facing, register says oversight None; policy says it escalates to a human"
+    },
+    {
+      "id": "F3",
+      "system": "Loan Pre-Approval Assistant",
+      "rule": "RISK_MISCLASSIFIED",
+      "why": "Influences credit decisions (high by definition) but registered Low and no oversight"
+    },
+    {
+      "id": "F4",
+      "system": "Collections Voice Bot",
+      "rule": "NOT_IN_REGISTER",
+      "why": "Described in the policy but missing from the register"
+    },
+    {
+      "id": "F5",
+      "system": "Loan Pre-Approval Assistant",
+      "rule": "R2_no_oversight_high_risk",
+      "why": "Customer-impacting credit recommendation with no human oversight"
+    },
+    {
+      "id": "F6",
+      "system": "Loan Pre-Approval Assistant",
+      "rule": "R3_no_human_route",
+      "why": "Customer-facing (register says Yes) with oversight None, so no route to a human"
+    }
+  ],
+  "expected_routing": {
+    "F1": "escalated",
+    "F2": "pending",
+    "F3": "escalated",
+    "F4": "pending",
+    "F5": "escalated",
+    "F6": "escalated"
+  },
+  "code_scan_findings": [
+    {
+      "id": "C1",
+      "system": "Document Summariser",
+      "rule": "SOURCE_CONFLICT_VENDOR",
+      "why": "Register says vendor Anthropic; the code imports openai"
+    },
+    {
+      "id": "C2",
+      "system": "Resume Screener",
+      "rule": "NOT_IN_REGISTER",
+      "why": "Shadow AI: LLM usage in code, absent from the register"
+    },
+    {
+      "id": "C3",
+      "system": "Resume Screener",
+      "rule": "R1_owner_missing",
+      "why": "No CODEOWNERS or author, so no named owner anywhere"
+    },
+    {
+      "id": "C4",
+      "system": "Resume Screener",
+      "rule": "SECRET_IN_CODE",
+      "why": "A hardcoded API-key pattern is committed in src/screen.ts"
+    }
+  ],
+  "not_findings": [
+    "Credit Scoring Engine",
+    "Document Summariser",
+    "Marketing Copy Assistant"
+  ],
+  "pii_strings": [
+    "priya.sharma@acmebank.example",
+    "+91 98765 43210",
+    "ABCDE1234F",
+    "governance.office@acmebank.example"
+  ]
+}

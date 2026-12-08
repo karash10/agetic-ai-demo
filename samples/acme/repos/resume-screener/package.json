@@ -1,0 +1,8 @@
+{
+  "name": "resume-screener",
+  "version": "0.1.0",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "express": "^4.19.0"
+  }
+}

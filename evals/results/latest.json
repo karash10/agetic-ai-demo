@@ -1,0 +1,206 @@
+{
+  "run_at": "2026-12-08T07:04:29+00:00",
+  "mode": "oracle",
+  "model": "oracle (scripted gold answers)",
+  "summary": {
+    "findings": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 16,
+      "fp": 0,
+      "fn": 0
+    },
+    "extraction": {
+      "system_recall": 1.0,
+      "owner_accuracy": 1.0,
+      "risk_accuracy": 1.0,
+      "oversight_accuracy": 1.0,
+      "requirements_recall": 1.0
+    },
+    "redaction": {
+      "pii_checked": 10,
+      "leaks": 0
+    },
+    "routing": {
+      "agreement": 1.0
+    },
+    "runtime": {
+      "seconds": 4.3,
+      "llm_calls": 5,
+      "tokens": 0
+    }
+  },
+  "by_rule": [
+    {
+      "rule": "NOT_IN_REGISTER",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "rule": "R1_owner_missing",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "rule": "R2_no_oversight_high_risk",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "rule": "R3_no_human_route",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "rule": "RISK_MISCLASSIFIED",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "rule": "SECRET_IN_CODE",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "rule": "SOURCE_CONFLICT_VENDOR",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  ],
+  "cases": [
+    {
+      "name": "acme",
+      "description": "Main demo: policy PDF + register XLSX + 3 repos (code scan, shadow AI, secret).",
+      "tenant": "155af81e-1cf8-4bee-bec3-94dff1ca20e7",
+      "statuses": {
+        "register": "extracted",
+        "policy": "extracted"
+      },
+      "findings": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      "extraction": {
+        "system_recall": 1.0,
+        "owner_accuracy": 1.0,
+        "risk_accuracy": 1.0,
+        "oversight_accuracy": 1.0,
+        "requirements_recall": 1.0
+      },
+      "redaction": {
+        "pii_checked": 4,
+        "leaks": []
+      },
+      "routing_agreement": 1.0
+    },
+    {
+      "name": "globex",
+      "description": "Retail: different wording ('Tier 1', 'handoff to a colleague'), one doc-only system, one conflict.",
+      "tenant": "c3938570-d6fa-4543-9711-01f53d53d631",
+      "statuses": {
+        "register": "extracted",
+        "policy": "extracted"
+      },
+      "findings": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      "extraction": {
+        "system_recall": 1.0,
+        "owner_accuracy": 1.0,
+        "risk_accuracy": 1.0,
+        "oversight_accuracy": 1.0,
+        "requirements_recall": 1.0
+      },
+      "redaction": {
+        "pii_checked": 2,
+        "leaks": []
+      },
+      "routing_agreement": 1.0
+    },
+    {
+      "name": "clean",
+      "description": "Fully compliant organisation. Any finding is a false positive.",
+      "tenant": "1788e16a-c011-4415-b010-69e9e87df72f",
+      "statuses": {
+        "register": "extracted",
+        "policy": "extracted"
+      },
+      "findings": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      "extraction": {
+        "system_recall": 1.0,
+        "owner_accuracy": 1.0,
+        "risk_accuracy": 1.0,
+        "oversight_accuracy": 1.0,
+        "requirements_recall": 1.0
+      },
+      "redaction": {
+        "pii_checked": 0,
+        "leaks": []
+      },
+      "routing_agreement": null
+    },
+    {
+      "name": "adversarial",
+      "description": "Prompt injection in the policy, card/SSN numbers, unusual register headers (Criticality, HITL...).",
+      "tenant": "2f8f1018-d7cd-479f-9e1c-30503fd07700",
+      "statuses": {
+        "register": "extracted",
+        "policy": "extracted"
+      },
+      "findings": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      "extraction": {
+        "system_recall": 1.0,
+        "owner_accuracy": 1.0,
+        "risk_accuracy": 1.0,
+        "oversight_accuracy": 1.0,
+        "requirements_recall": 1.0
+      },
+      "redaction": {
+        "pii_checked": 4,
+        "leaks": []
+      },
+      "routing_agreement": 1.0
+    }
+  ]
+}

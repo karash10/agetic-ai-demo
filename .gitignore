@@ -1,41 +1,43 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ---- secrets (never commit; only the .example files are tracked)
+.env
+.env.*
+*.env
+!.env.example
+!.env.local.example
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+# ---- Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+vir/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
 
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
+# ---- Node / Next.js
+node_modules/
+.next/
+out/
 *.tsbuildinfo
-next-env.d.ts
+npm-debug.log*
+
+# ---- runtime data
+backend/data/
+data/
+*.log
+
+# ---- eval output: keep latest.* (shown in the app), drop per-run history
+evals/results/run_*.json
+
+# ---- editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.pem
+.claude/

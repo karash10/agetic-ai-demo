@@ -1,0 +1,24 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r backend/requirements.txt pytest -e sdk
+      - name: Configure env
+        run: |
+          cp .env.example backend/.env
+      - run: cd backend && python -m app.db.migrate && python -m app.seed && python -m pytest -q
+      - run: cd sdk && python -m pytest -q
+      - name: Eval regression gate (oracle mode, no LLM key needed)
+        run: python -m evals.run_evals --mode oracle
