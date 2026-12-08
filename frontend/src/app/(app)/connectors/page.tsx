@@ -190,7 +190,7 @@ function ScanCard({ connectors, canWrite }: { connectors: Connector[]; canWrite:
   );
 }
 
-const SNIPPET = `from truvan_monitor import instrument, monitor_llm, report_system
+const SNIPPET = `from aigov_monitor import instrument, monitor_llm, report_system
 
 # 1. Register this application once at startup
 report_system(
@@ -344,7 +344,7 @@ export default function ConnectorsPage() {
                   <Input id="ingest-url" readOnly className="font-mono text-xs" value={`${API_URL}/ingest/systems`} />
                   <CopyButton text={`${API_URL}/ingest/systems`} label="Copy ingest endpoint" />
                 </div>
-                <p className="text-xs text-muted-foreground">Send your API key in the <code className="font-mono">X-Truvan-Key</code> header.</p>
+                <p className="text-xs text-muted-foreground">Send your API key in the <code className="font-mono">X-Api-Key</code> header.</p>
               </div>
               <div>
                 <div className="mb-1.5 flex items-center justify-between">

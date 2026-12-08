@@ -1,5 +1,5 @@
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
-const TOKEN_KEY = "truvan_token";
+const TOKEN_KEY = "aigov_token";
 
 export class ApiError extends Error {
   status: number;

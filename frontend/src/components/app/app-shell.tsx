@@ -37,7 +37,7 @@ const NAV = [
   { href: "/evals", label: "Evals", icon: FlaskConical },
 ];
 
-export const REVIEWS_CHANGED = "truvan:reviews-changed";
+export const REVIEWS_CHANGED = "aigov:reviews-changed";
 
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
